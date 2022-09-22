@@ -1,3 +1,5 @@
+# WARNING: I DO NOT RECOMMEND YOU USE THIS OR THE MICROSOFT CONVENTIONS AT ALL
+
 # The convention checker
 
 The ConventionChecker is a class in the namespace SupaStuff.util.
