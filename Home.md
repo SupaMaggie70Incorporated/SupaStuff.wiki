@@ -1,4 +1,4 @@
-# THIS IS A WORK IN PROGRESS
+# THE WIKI AND PROJECT ARE IN PROGRESS
 
 
 # Supastuff: Then and Now
