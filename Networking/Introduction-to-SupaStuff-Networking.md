@@ -10,7 +10,7 @@ If you are more interested in how it works, you can check that out [Here](How-it
 # Using it
 
 If you are using Unity, I HIGHLY recommend you use the `SupaStuff.Unity.ServerInstance` and `SupaStuff.Unity.ClientInstance` Monobehaviours, and include both in your scene, even if you are only hosting a client or server at the time.
-### Before you start a client or server, you must first call `SupaStuff.Net.NetMain.Init()`.
+## Before you start a client or server, you must first call `SupaStuff.Net.NetMain.Init()`. This tells SupaStuff to find all packets you have defined.
 
 ## Packets(General)
 
