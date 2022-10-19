@@ -19,9 +19,9 @@ Notes:
 * C2S Means Client-To-Server, so a packet that the client sends to run on a server.
 * S2C Means the opposite: Server-To-Client, a packet that the server sends to run on one or multiple clients.
 
-To define a new packet, I recommend you copy the following class:
+To define a new packet, I recommend you copy the following class: _Github doesn't like long code sections sorry_
 
-`
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,7 +54,9 @@ namespace ExamplePacket
         }
     }
 }
-`
+
+
+
 Lets walk through this step by step. First of all, the using statements:
 
 `
