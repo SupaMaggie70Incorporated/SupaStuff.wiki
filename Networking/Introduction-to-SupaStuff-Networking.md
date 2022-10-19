@@ -75,8 +75,7 @@ The APacket attribute tells SupaStuff this is a packet it should listen for. The
 If your packet is C2S, the boolean should be false. If it is S2C, it should be true, like above.
 All packets must inherit from the class Packet.
 
-`
-protected override byte[] Bytify()
+`protected override byte[] Bytify()
 {
     return new byte[0];
 }
@@ -92,8 +91,7 @@ public ExamplePacket2()
 }
 public bool IsAllowedSize(int size) {
 
-}
-`
+}`
 First of all, the `Bytify` function is how the packet is converted into bytes to be sent. I recommend you take a look at the `System.BitConverter` class to see how different types can be converted.
 
 Next up, the `Execute` function. It must have the IClientConnection argument, even if the packet is S2C. If it is S2C, this argument will simply be null.
