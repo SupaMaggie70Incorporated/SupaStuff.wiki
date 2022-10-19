@@ -63,7 +63,7 @@ All packets must inherit from the class Packet.
 }`
 
 `public bool IsAllowedSize(int size) {
-
+    return true;
 }`
 First of all, the `Bytify` function is how the packet is converted into bytes to be sent. I recommend you take a look at the `System.BitConverter` class to see how different types can be converted.
 
