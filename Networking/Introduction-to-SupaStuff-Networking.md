@@ -22,7 +22,7 @@ Notes:
 To define a new packet, I recommend you copy the following class: _Github doesn't like long code sections sorry_
 
 
-[Packet Template](github.com/SupaMaggie70Incorporated/SupaStuff/blob/master/SupaStuff/Net/Packets/PacketTemplate.txt)
+[Packet Template](https://github.com/SupaMaggie70Incorporated/SupaStuff/blob/master/SupaStuff/Net/Packets/PacketTemplate.txt)
 
 
 
