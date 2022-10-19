@@ -7,14 +7,13 @@ If you are more interested in how it works, you can check that out [Here](How-it
 
 # Using it
 
-## Server
+## Server(Unity)
 
-### Unity
 
-### Non-Unity
+## Server(Non-Unity)
 
-## Client
 
-### Unity
+## Client(Unity)
 
-### Non-Unity
+
+## Client(Non-Unity)
