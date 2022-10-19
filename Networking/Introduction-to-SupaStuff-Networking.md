@@ -79,16 +79,20 @@ All packets must inherit from the class Packet.
 {
     return new byte[0];
 }`
+
 `public override void Execute(IClientConnection sender)
 {
     Console.WriteLine("S2C packet recieved!");
 }`
+
 `public ExamplePacket2(byte[] bytes)
 {
 }`
+
 `public ExamplePacket2()
 {
 }`
+
 `public bool IsAllowedSize(int size) {
 
 }`
