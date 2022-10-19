@@ -22,38 +22,7 @@ Notes:
 To define a new packet, I recommend you copy the following class: _Github doesn't like long code sections sorry_
 
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using SupaStuff.Net.Packets;
-using SupaStuff.Net.ServerSide;
-
-namespace ExamplePacket
-{
-    [APacket([A RANDOM NUMBER], true)]
-    public class ExamplePacket : Packet
-    {
-        protected override byte[] Bytify()
-        {
-            return new byte[0];
-        }
-        public override void Execute(IClientConnection sender)
-        {
-            Console.WriteLine("S2C packet recieved!");
-        }
-        public ExamplePacket(byte[] bytes)
-        {
-        }
-        public ExamplePacket()
-        {
-        }
-        public bool IsAllowedSize(int size) {
-
-        }
-    }
-}
+[Packet Template](github.com/SupaMaggie70Incorporated/SupaStuff/blob/master/SupaStuff/Net/Packets/PacketTemplate.txt)
 
 
 
