@@ -78,18 +78,18 @@ All packets must inherit from the class Packet.
 `protected override byte[] Bytify()
 {
     return new byte[0];
-}
-public override void Execute(IClientConnection sender)
+}`
+`public override void Execute(IClientConnection sender)
 {
     Console.WriteLine("S2C packet recieved!");
-}
-public ExamplePacket2(byte[] bytes)
+}`
+`public ExamplePacket2(byte[] bytes)
 {
-}
-public ExamplePacket2()
+}`
+`public ExamplePacket2()
 {
-}
-public bool IsAllowedSize(int size) {
+}`
+`public bool IsAllowedSize(int size) {
 
 }`
 First of all, the `Bytify` function is how the packet is converted into bytes to be sent. I recommend you take a look at the `System.BitConverter` class to see how different types can be converted.
