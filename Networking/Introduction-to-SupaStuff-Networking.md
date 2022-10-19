@@ -9,8 +9,9 @@ If you are more interested in how it works, you can check that out [Here](How-it
 
 # Using it
 
-If you are using Unity, I HIGHLY recommend you use the `SupaStuff.Unity.ServerInstance` and `SupaStuff.Unity.ClientInstance` Monobehaviours, and include both in your scene, even if you are only hosting a client or server at the time.
 ## Before you start a client or server, you must first call `SupaStuff.Net.NetMain.Init()`. This tells SupaStuff to find all packets you have defined.
+
+If you are using Unity, I HIGHLY recommend you use the `SupaStuff.Unity.ServerInstance` and `SupaStuff.Unity.ClientInstance` Monobehaviours, and include both in your scene, even if you are only hosting a client or server at the time.
 
 ## Packets(General)
 
@@ -42,11 +43,14 @@ namespace ExamplePacket
         {
             Console.WriteLine("S2C packet recieved!");
         }
-        public ExamplePacket2(byte[] bytes)
+        public ExamplePacket(byte[] bytes)
         {
         }
-        public ExamplePacket2()
+        public ExamplePacket()
         {
+        }
+        public bool IsAllowedSize(int size) {
+
         }
     }
 }
@@ -59,6 +63,51 @@ using SupaStuff.Net.ServerSide;
 `
 You MUST include the Packets and ServerSide, whether your packet is C2S or S2C.
 The namespace doesn't matter.
+
+`
+[APacket([A RANDOM NUMBER], true)]
+public class ExamplePacket : Packet
+`
+
+The APacket attribute tells SupaStuff this is a packet it should listen for. The number I called [A RANDOM NUMBER] should be random. You will never encounter this number again, and trying to number them from 0 and up can only cause headaches.
+If your packet is C2S, the boolean should be false. If it is S2C, it should be true, like above.
+All packets must inherit from the class Packet.
+
+`
+protected override byte[] Bytify()
+{
+    return new byte[0];
+}
+public override void Execute(IClientConnection sender)
+{
+    Console.WriteLine("S2C packet recieved!");
+}
+public ExamplePacket2(byte[] bytes)
+{
+}
+public ExamplePacket2()
+{
+}
+public bool IsAllowedSize(int size) {
+
+}
+`
+First of all, the `Bytify` function is how the packet is converted into bytes to be sent. I recommend you take a look at the `System.BitConverter` class to see how different types can be converted.
+
+Next up, the `Execute` function. It must have the IClientConnection argument, even if the packet is S2C. If it is S2C, this argument will simply be null.
+IClientConnection is very similar to ClientConnection, but is missing some functionality. If you need that functionality, you can use `sender as ClientConnection<T>` to convert it.
+All of the code should be run in `Execute()`.
+
+After that, we have the mandatory constructor that takes a byte[] as input. This is how to bytes sent from `Bytify()` are reconstructed. You should not have any code other than reconstructing the packet here. Everything else goes in `Execute()`
+
+Next, the optional constructor. You don't need this, but if you want to make a new packet to send without pretending you are recieving one, this is important.
+
+Lastly, the IsAllowedSize is also optional, although I highly recommend you add it. If other side sends a packet that is way to big or the wrong size, it will disconnect them without waiting to recieve the packet first.
+If even one of your packets doesn't include this, it would be possible for a malicious person to send you a lot of data really fast, with no easy way to prevent it.
+
+
+And that's it! That's how you define a new packet!
+
 
 ## Server(Unity)
 
