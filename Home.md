@@ -12,3 +12,8 @@ The bulk of the effort put into this project was through SupaStuff.Net, the pare
 This is also the only module available before this library was created. Do note that it has changed a lot and will continue to change a lot.
 To get started using it in your own project, visit [Here](Introduction-to-SupaStuff-Networking)
 To learn more about how it works, visit [Here](SupaStuff-Networking-How-It-Works)
+
+# Convention Checker
+
+This is a simple file to make sure your project roughly abides by the rules Microsoft set. Almost no one uses these rules, and the Convention Checker doesn't work flawlessly, so I don't recommend you use it.
+If despite this warning you still want to use it, check out [Convention Checker](Convention-Checker)/
